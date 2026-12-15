@@ -6,14 +6,14 @@ export function FloatingWhatsApp() {
       href={AGENCY_CONTACT.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Home Care Services on WhatsApp"
-      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 inline-flex items-center gap-2.5 h-11 sm:h-12 px-4 sm:px-5 rounded-full bg-[#1B2A4A] text-white border border-[#C5A059]/60 shadow-lg hover:bg-[#131E36] hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+      aria-label="Chat with Care Like Family on WhatsApp"
+      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 inline-flex items-center gap-2.5 h-11 sm:h-12 px-4 sm:px-5 rounded-full bg-[#2E7D32] text-white border border-white/30 shadow-lg hover:bg-[#256628] hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4E79]"
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
-        className="w-5 h-5 text-[#F7E7CE] shrink-0"
+        className="w-5 h-5 text-white shrink-0"
       >
         <path
           d="M12 2.25C6.615 2.25 2.25 6.615 2.25 12c0 1.787.482 3.462 1.324 4.902L2.25 21.75l4.985-1.307A9.708 9.708 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Z"

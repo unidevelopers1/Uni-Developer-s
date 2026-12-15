@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, PhoneCall, X } from 'lucide-react';
+import { CheckCircle2, Mail, PhoneCall, X } from 'lucide-react';
 import {
   AGENCY_CONTACT,
   CONSULTATION_SERVICE_OPTIONS,
@@ -80,6 +80,12 @@ export function ConsultationModal({
     setSubmitted(true);
   };
 
+  const mailtoInquiryHref = `${AGENCY_CONTACT.emailHref}?subject=${encodeURIComponent(
+    `Care Consultation Inquiry: ${form.service}`,
+  )}&body=${encodeURIComponent(
+    `Hello Care Like Family,\n\nName: ${form.name || ''}\nPhone: ${form.phone || ''}\nService: ${form.service}\nPreferred Time: ${form.preferredTime}\nNotes: ${form.notes || 'None'}\n`,
+  )}`;
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -106,13 +112,13 @@ export function ConsultationModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-lg rounded-2xl bg-white border border-[#C5A059]/35 shadow-2xl overflow-hidden my-auto"
+            className="relative w-full max-w-lg rounded-2xl bg-white border border-[#2E7D32]/25 shadow-2xl overflow-hidden my-auto"
           >
-            {/* Subtle warm champagne top accent header */}
-            <div className="bg-[#FBF4E8] border-b border-[#C5A059]/25 px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
+            {/* Caring green & deep blue modal header */}
+            <div className="bg-[#F1F8F2] border-b border-[#2E7D32]/20 px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#8C6A2B]">
-                  Complimentary Family Care Consultation
+                <p className="text-xs font-semibold tracking-wide text-[#2E7D32]">
+                  {AGENCY_CONTACT.brandName} · Complimentary Family Care Consultation
                 </p>
                 <h2
                   id="consultation-modal-title"
@@ -125,7 +131,7 @@ export function ConsultationModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close consultation modal"
-                className="w-10 h-10 -mr-2 -mt-1 rounded-lg flex items-center justify-center text-[#1B2A4A]/70 hover:text-[#1B2A4A] hover:bg-[#F7E7CE]/70 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A059]"
+                className="w-10 h-10 -mr-2 -mt-1 rounded-lg flex items-center justify-center text-[#1B2A4A]/70 hover:text-[#1B2A4A] hover:bg-[#E8F5E9] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2E7D32]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -134,21 +140,21 @@ export function ConsultationModal({
             {submitted ? (
               <div className="px-6 sm:px-8 py-8 space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#FBF4E8] border border-[#C5A059]/40 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6 text-[#8C6A2B]" aria-hidden="true" />
+                  <div className="w-12 h-12 rounded-full bg-[#E8F5E9] border border-[#2E7D32]/30 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-[#2E7D32]" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-serif text-xl font-semibold text-[#1B2A4A]">
                       Thank you, {form.name.trim()}.
                     </h3>
                     <p className="text-[15px] text-[#1B2A4A]/80 mt-1.5 leading-relaxed">
-                      Our senior care coordinator has received your inquiry and will reach out
-                      during your preferred window.
+                      Our {AGENCY_CONTACT.brandName} coordinator has received your inquiry and will
+                      reach out during your preferred window.
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#FBF4E8]/70 border border-[#C5A059]/25 p-5 space-y-2.5 text-sm">
+                <div className="rounded-xl bg-[#F1F8F2] border border-[#2E7D32]/20 p-5 space-y-2.5 text-sm">
                   <div className="flex justify-between gap-4">
                     <span className="text-[#1B2A4A]/65">Selected Service</span>
                     <span className="font-semibold text-[#1B2A4A] text-right">{form.service}</span>
@@ -167,18 +173,29 @@ export function ConsultationModal({
                   </div>
                 </div>
 
+                <div className="rounded-xl border border-[#1E4E79]/15 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span className="text-[#1B2A4A]/75">Prefer to send an email directly?</span>
+                  <a
+                    href={mailtoInquiryHref}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#1E4E79] hover:text-[#2E7D32] transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-[#2E7D32]" aria-hidden="true" />
+                    <span>{AGENCY_CONTACT.email}</span>
+                  </a>
+                </div>
+
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-[#1B2A4A]/20 text-sm font-medium text-[#1B2A4A] hover:bg-[#FBF4E8] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-[#1B2A4A]/20 text-sm font-medium text-[#1B2A4A] hover:bg-[#F1F8F2] transition-colors cursor-pointer"
                   >
                     Submit Another Request
                   </button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#1B2A4A] text-white text-sm font-semibold hover:bg-[#131E36] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#1E4E79] text-white text-sm font-semibold hover:bg-[#1B2A4A] transition-colors cursor-pointer"
                   >
                     Return to Page
                   </button>
@@ -191,7 +208,7 @@ export function ConsultationModal({
                     htmlFor="consult-name"
                     className="block text-sm font-semibold text-[#1B2A4A] mb-1.5"
                   >
-                    Full Name <span className="text-[#8C6A2B]">*</span>
+                    Full Name <span className="text-[#2E7D32]">*</span>
                   </label>
                   <input
                     id="consult-name"
@@ -203,7 +220,7 @@ export function ConsultationModal({
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     placeholder="e.g., Margaret Henderson"
-                    className={`w-full px-4 py-3 rounded-lg border text-base text-[#1B2A4A] placeholder:text-[#1B2A4A]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-colors ${
+                    className={`w-full px-4 py-3 rounded-lg border text-base text-[#1B2A4A] placeholder:text-[#1B2A4A]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#2E7D32] transition-colors ${
                       errors.name ? 'border-red-600' : 'border-[#1B2A4A]/20'
                     }`}
                   />
@@ -217,7 +234,7 @@ export function ConsultationModal({
                     htmlFor="consult-phone"
                     className="block text-sm font-semibold text-[#1B2A4A] mb-1.5"
                   >
-                    Phone Number <span className="text-[#8C6A2B]">*</span>
+                    Phone Number <span className="text-[#2E7D32]">*</span>
                   </label>
                   <input
                     id="consult-phone"
@@ -229,7 +246,7 @@ export function ConsultationModal({
                       if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                     }}
                     placeholder="(587) 555-0192"
-                    className={`w-full px-4 py-3 rounded-lg border text-base text-[#1B2A4A] placeholder:text-[#1B2A4A]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-colors ${
+                    className={`w-full px-4 py-3 rounded-lg border text-base text-[#1B2A4A] placeholder:text-[#1B2A4A]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#2E7D32] transition-colors ${
                       errors.phone ? 'border-red-600' : 'border-[#1B2A4A]/20'
                     }`}
                   />
@@ -249,7 +266,7 @@ export function ConsultationModal({
                     id="consult-service"
                     value={form.service}
                     onChange={(e) => setForm((prev) => ({ ...prev, service: e.target.value }))}
-                    className="w-full px-4 py-3 rounded-lg border border-[#1B2A4A]/20 text-base text-[#1B2A4A] bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-[#1B2A4A]/20 text-base text-[#1B2A4A] bg-white focus:outline-none focus:ring-2 focus:ring-[#2E7D32] transition-colors"
                   >
                     {CONSULTATION_SERVICE_OPTIONS.map((option) => (
                       <option key={option} value={option}>
@@ -272,7 +289,7 @@ export function ConsultationModal({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, preferredTime: e.target.value }))
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-[#1B2A4A]/20 text-base text-[#1B2A4A] bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-[#1B2A4A]/20 text-base text-[#1B2A4A] bg-white focus:outline-none focus:ring-2 focus:ring-[#2E7D32] transition-colors"
                   >
                     {PREFERRED_TIME_OPTIONS.map((time) => (
                       <option key={time} value={time}>
@@ -295,24 +312,34 @@ export function ConsultationModal({
                     value={form.notes}
                     onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
                     placeholder="Share any helpful details about your loved one's routine or schedule."
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#1B2A4A]/20 text-base text-[#1B2A4A] placeholder:text-[#1B2A4A]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A059] transition-colors resize-none"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#1B2A4A]/20 text-base text-[#1B2A4A] placeholder:text-[#1B2A4A]/40 bg-white focus:outline-none focus:ring-2 focus:ring-[#2E7D32] transition-colors resize-none"
                   />
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <a
-                    href={AGENCY_CONTACT.phoneHref}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-[#1B2A4A]/80 hover:text-[#1B2A4A] transition-colors"
-                  >
-                    <PhoneCall className="w-4 h-4 text-[#8C6A2B]" aria-hidden="true" />
-                    <span>Or call {AGENCY_CONTACT.phoneDisplay}</span>
-                  </a>
+                <div className="pt-2 space-y-3">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#1B2A4A] hover:bg-[#131E36] text-white text-sm font-semibold transition-colors cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                    className="w-full px-6 py-3 rounded-lg bg-[#1E4E79] hover:bg-[#1B2A4A] text-white text-sm font-semibold transition-colors cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E7D32]"
                   >
                     Request Free Consultation
                   </button>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#1B2A4A]/10 text-xs sm:text-sm">
+                    <a
+                      href={AGENCY_CONTACT.phoneHref}
+                      className="inline-flex items-center gap-1.5 font-medium text-[#1B2A4A]/80 hover:text-[#1E4E79] transition-colors"
+                    >
+                      <PhoneCall className="w-4 h-4 text-[#2E7D32]" aria-hidden="true" />
+                      <span className="tabular-nums">{AGENCY_CONTACT.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={mailtoInquiryHref}
+                      className="inline-flex items-center gap-1.5 font-medium text-[#1B2A4A]/80 hover:text-[#2E7D32] transition-colors"
+                    >
+                      <Mail className="w-4 h-4 text-[#2E7D32]" aria-hidden="true" />
+                      <span>{AGENCY_CONTACT.email}</span>
+                    </a>
+                  </div>
                 </div>
               </form>
             )}

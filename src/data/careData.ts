@@ -28,12 +28,16 @@ export interface TrustPillar {
 }
 
 export const AGENCY_CONTACT = {
-  brandName: 'Home Care Services',
+  brandName: 'Care Like Family',
   tagline: 'Compassionate Care. Right at Home.',
+  email: 'carelikefamily.clf@gmail.com',
+  emailHref: 'mailto:carelikefamily.clf@gmail.com',
   phoneDisplay: '(587) 320-5362',
   phoneHref: 'tel:+15873205362',
   whatsappHref:
-    'https://wa.me/5873205362?text=Hello%20Home%20Care%20Services%2C%20I%20would%20like%20to%20inquire%20about%20senior%20home%20care%20for%20my%20loved%20one.',
+    'https://wa.me/5873205362?text=Hello%20Care%20Like%20Family%2C%20I%20would%20like%20to%20inquire%20about%20senior%20home%20care%20for%20my%20loved%20one.',
+  instagramUrl: 'https://www.instagram.com/carelikefamily.clf/',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61597504805184',
   hours: 'Available 7 Days a Week · 24/7 Care Coordination',
 };
 

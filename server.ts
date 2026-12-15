@@ -34,5 +34,5 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(PORT, HOST, () => {
-  console.log(`Home Care Services listening on http://${HOST}:${PORT}`);
+  console.log(`Care Like Family listening on http://${HOST}:${PORT}`);
 });

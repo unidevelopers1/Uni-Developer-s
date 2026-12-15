@@ -1,4 +1,4 @@
-import { ArrowRight, PhoneCall } from 'lucide-react';
+import { ArrowRight, Mail, PhoneCall } from 'lucide-react';
 import {
   AGENCY_CONTACT,
   CARE_SERVICES,
@@ -8,6 +8,7 @@ import {
 } from '../data/careData';
 import { PillarIcon, ServiceIcon } from '../components/CareIcon';
 import { ResilientImage } from '../components/ResilientImage';
+import { FacebookIcon, InstagramIcon } from '../components/SocialIcons';
 
 interface LandingPageProps {
   onNavigateToServices: () => void;
@@ -28,10 +29,10 @@ export function LandingPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 flex flex-col justify-center py-2">
-              <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#8C6A2B] mb-4">
-                <span>Personalized Senior Home Care</span>
+              <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#2E7D32] mb-4">
+                <span>{AGENCY_CONTACT.brandName}</span>
                 <span aria-hidden="true">·</span>
-                <span>Trusted In-Home Support</span>
+                <span>Personalized Senior Home Care</span>
               </div>
 
               <h1 className="font-serif text-[clamp(2.35rem,4.3vw,3.85rem)] font-semibold text-[#1B2A4A] leading-[1.1] tracking-tight max-w-xl">
@@ -39,7 +40,8 @@ export function LandingPage({
               </h1>
 
               <p className="mt-6 text-lg text-[#1B2A4A]/80 leading-relaxed max-w-xl">
-                We help older adults live safely, comfortably, and with quiet dignity in the
+                At <span className="font-semibold text-[#1B2A4A]">{AGENCY_CONTACT.brandName}</span>,
+                we help older adults live safely, comfortably, and with quiet dignity in the
                 familiar surroundings they love—supported by vetted, warm-hearted caregivers who
                 feel like an extension of your family.
               </p>
@@ -48,7 +50,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={() => onOpenConsultation('Free In-Home Care Assessment')}
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#1B2A4A] hover:bg-[#131E36] text-white text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#1E4E79] hover:bg-[#1B2A4A] text-white text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E7D32]"
                 >
                   Free Consultation
                 </button>
@@ -56,14 +58,14 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={onNavigateToServices}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#F7E7CE] hover:bg-[#EFE0C4] text-[#1B2A4A] border border-[#C5A059]/45 text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#E8F5E9] hover:bg-[#D7EED9] text-[#1B2A4A] border border-[#2E7D32]/30 text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E7D32]"
                 >
                   <span>Explore Services</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#2E7D32]" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="mt-10 pt-6 border-t border-[#1B2A4A]/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#1B2A4A]/70">
+              <div className="mt-10 pt-6 border-t border-[#1B2A4A]/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#1B2A4A]/75">
                 <span>Licensed &amp; Bonded Caregivers</span>
                 <span aria-hidden="true">·</span>
                 <span>Flexible Hourly &amp; Daily Visits</span>
@@ -74,11 +76,11 @@ export function LandingPage({
 
             {/* Right Image Column */}
             <div className="lg:col-span-6 flex">
-              <div className="relative w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-[#C5A059]/35 bg-[#FBF4E8] shadow-lg">
+              <div className="relative w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-[#2E7D32]/25 bg-[#F1F8F2] shadow-lg">
                 <ResilientImage
                   src={HERO_IMAGE.src}
                   alt={HERO_IMAGE.alt}
-                  fallbackTitle="Home Care Services"
+                  fallbackTitle={AGENCY_CONTACT.brandName}
                   className="w-full h-full lg:h-full object-cover object-center"
                 />
               </div>
@@ -88,11 +90,11 @@ export function LandingPage({
       </section>
 
       {/* 2. Services Preview (4-Card Grid) */}
-      <section className="bg-[#FBF4E8]/70 border-y border-[#C5A059]/25 py-16 sm:py-20 lg:py-24">
+      <section className="bg-[#F1F8F2] border-y border-[#2E7D32]/15 py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-[#8C6A2B] mb-2">Our Core Care Services</p>
+              <p className="text-sm font-semibold text-[#2E7D32] mb-2">Our Core Care Services</p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1B2A4A] tracking-tight">
                 Thoughtful Daily Support, Crafted Around Home Life
               </h2>
@@ -105,7 +107,7 @@ export function LandingPage({
             <button
               type="button"
               onClick={onNavigateToServices}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#1B2A4A] hover:bg-[#131E36] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#1E4E79] hover:bg-[#1B2A4A] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E7D32]"
             >
               <span>View All Services</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -116,14 +118,14 @@ export function LandingPage({
             {previewServices.map((service) => (
               <article
                 key={service.id}
-                className="flex flex-col justify-between bg-white rounded-2xl border border-[#C5A059]/30 p-7 shadow-xs hover:shadow-md transition-shadow duration-150"
+                className="flex flex-col justify-between bg-white rounded-2xl border border-[#2E7D32]/20 p-7 shadow-xs hover:shadow-md transition-shadow duration-150"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#F7E7CE]/75 border border-[#C5A059]/35 flex items-center justify-center text-[#1B2A4A]">
+                    <div className="w-12 h-12 rounded-xl bg-[#E8F5E9] border border-[#2E7D32]/25 flex items-center justify-center text-[#2E7D32]">
                       <ServiceIcon name={service.iconName} className="w-6 h-6" />
                     </div>
-                    <span className="text-sm font-semibold text-[#8C6A2B] tabular-nums">
+                    <span className="text-sm font-semibold text-[#1E4E79] tabular-nums">
                       {service.number}
                     </span>
                   </div>
@@ -141,7 +143,7 @@ export function LandingPage({
                   <button
                     type="button"
                     onClick={() => onOpenConsultation(service.title)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B2A4A] hover:text-[#8C6A2B] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E4E79] hover:text-[#2E7D32] transition-colors cursor-pointer"
                   >
                     <span>Inquire About This Service</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -157,13 +159,13 @@ export function LandingPage({
       <section id="why-choose-us" className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold text-[#8C6A2B] mb-2">Why Choose Us</p>
+            <p className="text-sm font-semibold text-[#2E7D32] mb-2">Why Choose Us</p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1B2A4A] tracking-tight">
               Built on Patience, Integrity, and Human Warmth
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[#1B2A4A]/75 leading-relaxed">
-              Inviting someone into a loved one’s home requires deep trust. Here is how our team
-              earns that confidence every single day.
+              Inviting someone into a loved one’s home requires deep trust. Here is how our{' '}
+              {AGENCY_CONTACT.brandName} team earns that confidence every single day.
             </p>
           </div>
 
@@ -174,7 +176,7 @@ export function LandingPage({
                 className="rounded-2xl bg-white border border-[#1B2A4A]/12 p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#FBF4E8] border border-[#C5A059]/35 flex items-center justify-center text-[#8C6A2B] mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-[#F1F8F2] border border-[#2E7D32]/25 flex items-center justify-center text-[#2E7D32] mb-5">
                     <PillarIcon name={pillar.iconName} className="w-6 h-6" />
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-[#1B2A4A]">
@@ -189,12 +191,13 @@ export function LandingPage({
           </div>
 
           {/* Adjacent Attributable Family Proof */}
-          <div className="mt-10 rounded-2xl bg-[#FBF4E8]/60 border border-[#C5A059]/30 p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-10 rounded-2xl bg-[#F1F8F2] border border-[#2E7D32]/20 p-7 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <blockquote className="max-w-3xl">
               <p className="font-serif text-xl sm:text-2xl text-[#1B2A4A] leading-relaxed italic">
-                “Before Home Care Services stepped in, my mother felt anxious managing afternoons
-                alone. Within two weeks of starting daily visits, she looked forward to morning tea
-                and walks with her caregiver—and our whole family finally slept peacefully.”
+                “Before {AGENCY_CONTACT.brandName} stepped in, my mother felt anxious managing
+                afternoons alone. Within two weeks of starting daily visits, she looked forward to
+                morning tea and walks with her caregiver—and our whole family finally slept
+                peacefully.”
               </p>
               <footer className="mt-4 text-sm font-medium text-[#1B2A4A]/75">
                 Eleanor &amp; David Martin <span aria-hidden="true">·</span> Family Care Clients,
@@ -205,10 +208,10 @@ export function LandingPage({
             <button
               type="button"
               onClick={onNavigateToServices}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#1B2A4A]/25 bg-white hover:bg-[#F7E7CE]/50 text-[#1B2A4A] text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start lg:self-center cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#1E4E79]/30 bg-white hover:bg-[#E8F5E9] text-[#1B2A4A] text-sm font-semibold transition-colors whitespace-nowrap shrink-0 self-start lg:self-center cursor-pointer"
             >
               <span>See All 7 Services</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-[#2E7D32]" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -217,7 +220,7 @@ export function LandingPage({
       {/* 4. Brand Promise Banner: "We Care Like Family" */}
       <section id="family-promise" className="bg-white pb-16 sm:pb-20 lg:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl overflow-hidden bg-[#1B2A4A] text-white border border-[#C5A059]/35 shadow-xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="rounded-3xl overflow-hidden bg-[#1B2A4A] text-white border border-[#1E4E79] shadow-xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-6 min-h-[260px] sm:min-h-[340px]">
               <ResilientImage
                 src={PROMISE_IMAGE.src}
@@ -228,7 +231,9 @@ export function LandingPage({
             </div>
 
             <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
-              <p className="text-sm font-semibold text-[#F7E7CE]">Our Brand Promise</p>
+              <p className="text-sm font-semibold text-[#A5D6A7]">
+                {AGENCY_CONTACT.brandName} Promise
+              </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white mt-2 tracking-tight">
                 We Care Like Family
               </h2>
@@ -242,7 +247,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={() => onOpenConsultation('Request a Callback')}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#F7E7CE] hover:bg-[#EFE0C4] text-[#1B2A4A] text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#2E7D32] hover:bg-[#256628] text-white text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <PhoneCall className="w-4 h-4" aria-hidden="true" />
                   <span>Call Today / Request Callback</span>
@@ -250,9 +255,37 @@ export function LandingPage({
 
                 <a
                   href={AGENCY_CONTACT.phoneHref}
-                  className="inline-flex items-center justify-center px-5 py-3.5 rounded-lg border border-white/25 hover:border-[#F7E7CE]/60 text-white text-base font-medium tabular-nums transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center px-5 py-3.5 rounded-lg border border-white/25 hover:border-[#A5D6A7]/70 text-white text-base font-medium tabular-nums transition-colors whitespace-nowrap shrink-0"
                 >
                   {AGENCY_CONTACT.phoneDisplay}
+                </a>
+              </div>
+
+              <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/85">
+                <a
+                  href={AGENCY_CONTACT.emailHref}
+                  className="inline-flex items-center gap-2 hover:text-[#A5D6A7] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#4CAF50] shrink-0" aria-hidden="true" />
+                  <span>{AGENCY_CONTACT.email}</span>
+                </a>
+                <a
+                  href={AGENCY_CONTACT.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#A5D6A7] transition-colors"
+                >
+                  <InstagramIcon className="w-4 h-4 text-[#4CAF50]" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={AGENCY_CONTACT.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#A5D6A7] transition-colors"
+                >
+                  <FacebookIcon className="w-4 h-4 text-[#4CAF50]" />
+                  <span>Facebook</span>
                 </a>
               </div>
             </div>
